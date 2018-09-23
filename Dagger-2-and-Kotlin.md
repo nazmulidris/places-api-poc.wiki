@@ -65,4 +65,4 @@ It's however important to understand that custom scopes work exactly like `@Sing
 
 We could even use `@Singleton` on all dependencies and still have custom lifecycle. Dagger will however throw helpful build exceptions if we mix different scopes. So, custom scopes will be valuable both as documentation and to find mistakes early.
 
-We can use components directly or use the concept of subcomponents to deal with our wanted lifecycle.
+We can use components directly or use the concept of subcomponents to deal with our wanted lifecycle. Subcomponents can be done using `dependencies=[]` or `@Subcomponent` annotation.
