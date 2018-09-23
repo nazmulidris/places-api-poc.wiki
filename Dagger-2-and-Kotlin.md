@@ -58,3 +58,11 @@ Here's the Java equivalent.
 public @interface ActivityScope {
 }
 ```
+
+We use custom scope when we want to reuse dependencies for a custom amount of time. For example, the `@ActivityScope` above can be used for dependencies that only should be available for the lifecycle of an Activity. Or `@UserScope` for all dependencies tied to a user session.
+
+It's however important to understand that custom scopes work exactly like `@Singleton`. Any dependency annotated with any scope will be reused (and injected into clients) as long as we use the corresponding component. There is no magic involved, we must manually create and throw away component in accordance with our desired lifecycle.
+
+We could even use `@Singleton` on all dependencies and still have custom lifecycle. Dagger will however throw helpful build exceptions if we mix different scopes. So, custom scopes will be valuable both as documentation and to find mistakes early.
+
+We can use components directly or use the concept of subcomponents to deal with our wanted lifecycle.
