@@ -65,4 +65,83 @@ It's however important to understand that custom scopes work exactly like `@Sing
 
 We could even use `@Singleton` on all dependencies and still have custom lifecycle. Dagger will however throw helpful build exceptions if we mix different scopes. So, custom scopes will be valuable both as documentation and to find mistakes early.
 
-We can use components directly or use the concept of subcomponents to deal with our wanted lifecycle. Subcomponents can be done using `dependencies=[]` or `@Subcomponent` annotation.
+We can use components directly or use the concept of subcomponents to deal with our wanted lifecycle. Subcomponents can be done using `dependencies=[]` or `@Subcomponent` annotation. The main difference between them is that you have to export all the objects that you would like dependent-components to have explicitly in the component interface (as methods). Here's an example.
+
+Here's the top level `ApplicationComponent` which has `@Singleton` scope and is created by the Android Application class.
+
+```kotlin
+@Singleton
+@Component(modules = [ApplicationModule::class, GMSClientsModule::class])
+interface ApplicationComponent {
+    // Expose objects created by modules to any other components dependent on this component.
+    fun placeDetectionClient(): PlaceDetectionClient
+    fun geoDataClient(): GeoDataClient
+    fun fusedLocationProviderClient(): FusedLocationProviderClient
+}
+
+@Module
+class ApplicationModule(private val application: Application) {
+    @Singleton
+    @Provides
+    fun provideContext(): Context {
+        return application
+    }
+}
+
+@Module
+class GMSClientsModule {
+    @Singleton
+    @Provides
+    fun providesPlaceDetectionClient(context: Context): PlaceDetectionClient {
+        return Places.getPlaceDetectionClient(context)
+    }
+
+    @Singleton
+    @Provides
+    fun providesGeoDataClient(context: Context): GeoDataClient {
+        return Places.getGeoDataClient(context)
+    }
+
+    @Singleton
+    @Provides
+    fun providesLocation(context: Context): FusedLocationProviderClient {
+        return LocationServices.getFusedLocationProviderClient(
+                context)
+    }
+}
+```
+Here's another component w/ scope of `ActivityScope` that depends on the component above.
+
+```kotlin
+@Scope
+@kotlin.annotation.Retention(AnnotationRetention.RUNTIME)
+annotation class ActivityScope
+
+@ActivityScope
+@Component(dependencies = [ApplicationComponent::class],
+           modules = [ExecutorModule::class])
+interface ActivityComponent {
+    fun inject(placesAPI: PlacesAPI)
+}
+
+@Module
+class ExecutorModule {
+    @Provides
+    @ActivityScope
+    fun provideExecutor(): ExecutorWrapper {
+        return ExecutorWrapper()
+    }
+}
+
+class ExecutorWrapper {
+    lateinit var executor: ExecutorService
+
+    fun create() {
+        executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors())
+    }
+
+    fun destroy() {
+        executor.shutdown()
+    }
+}
+```
