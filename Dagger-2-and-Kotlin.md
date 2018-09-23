@@ -1,4 +1,4 @@
-# build.gradle changes
+# Gradle configuration changes
 
 In order to use Dagger 2 w/ Kotlin it's necessary to use 'kapt` instead of `annotationProcessor` (which is what works in Java. 
 
