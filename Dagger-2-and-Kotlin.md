@@ -204,4 +204,4 @@ Here's code for what happens in the lifecycle observer that is bound to Activity
     }
 ```
 
-Note that all the objects that are correctly scoped and created by Dagger 2 are neatly injected into the fields where they're required! This is the magic of Dagger 2. By worrying about scopes, modules, and components, we get the `@Injects` for "free".
+Note that all the objects that are correctly scoped and created by Dagger 2 are neatly injected into the fields where they're required! This is the magic of Dagger 2. By worrying about scopes, modules, and components, we get the `@Inject` for "free".
