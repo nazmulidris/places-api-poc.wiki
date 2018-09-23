@@ -55,6 +55,6 @@ Here's the Java equivalent.
 ```java
 @Scope
 @Retention(RetentionPolicy.RUNTIME)
-public @interface CustomScope {
+public @interface ActivityScope {
 }
 ```
