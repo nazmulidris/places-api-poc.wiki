@@ -67,6 +67,7 @@ We could even use `@Singleton` on all dependencies and still have custom lifecyc
 
 We can use components directly or use the concept of subcomponents to deal with our wanted lifecycle. Subcomponents can be done using `dependencies=[]` or `@Subcomponent` annotation. The main difference between them is that you have to export all the objects that you would like dependent-components to have explicitly in the component interface (as methods). Here's an example.
 
+## Component with @Singleton scope
 Here's the top level `ApplicationComponent` which has `@Singleton` scope and is created by the Android Application class.
 
 ```kotlin
@@ -111,6 +112,8 @@ class GMSClientsModule {
     }
 }
 ```
+
+## Component with @ActivityScope that depends on the component above
 Here's another component w/ scope of `ActivityScope` that depends on the component above.
 
 ```kotlin
@@ -146,3 +149,59 @@ class ExecutorWrapper {
     }
 }
 ```
+
+## Using them
+In order to use them, two things need to happen. 
+1. The Application class needs to create the `ApplicationComponent`
+2. An activity (or lifecycle observer that is bound to its lifecycle) has to create and destroy the `ActivityComponent`.
+
+Here's code for what happens in the Application class:
+```kotlin
+class MyApplication : Application() {
+    lateinit var applicationComponent: ApplicationComponent
+
+    override fun onCreate() {
+        super.onCreate()
+        applicationComponent = DaggerApplicationComponent.builder()
+                .applicationModule(ApplicationModule(this))
+                .build()
+    }
+
+}
+```
+
+Here's code for what happens in the lifecycle observer that is bound to Activity lifecycle:
+```kotlin
+    // Places API Clients.
+    @Inject
+    lateinit var currentPlaceClient: PlaceDetectionClient
+    @Inject
+    lateinit var geoDataClient: GeoDataClient
+    // Background Executor.
+    @Inject
+    lateinit var executorWrapper: ExecutorWrapper
+
+    // Lifecycle hooks.
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    fun connect() {
+        // Dagger 2 component creation.
+        with((app as MyApplication).applicationComponent) {
+            DaggerActivityComponent.builder()
+                    .applicationComponent(this)
+                    .build()
+                    .inject(this@PlacesAPI)
+        }
+
+        "ON_CREATE ⇢ Create Executor ✅".log()
+        executorWrapper.create()
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun cleanup() {
+        "ON_DESTROY ⇢ PlacesAPI cleanup ✅".log()
+        executorWrapper.destroy()
+        "🚿 cleanup() - complete!".log()
+    }
+```
+
+Note that all the objects that are correctly scoped and created by Dagger 2 are neatly injected into the fields where they're required! This is the magic of Dagger 2. By worrying about scopes, modules, and components, we get the `@Injects` for "free".
