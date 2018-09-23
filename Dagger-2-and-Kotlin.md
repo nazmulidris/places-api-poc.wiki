@@ -9,7 +9,7 @@ So, in `build.gradle`:
 1. `kapt` has to be added as a plugin
 2. `annotationProcessor` has to be replaced by 'kapt'
 
-```
+```groovy
 apply plugin: 'kotlin-kapt'
 
 dependencies {
