@@ -277,7 +277,7 @@ class MyApplication : Application() {
     var activityComponent: ActivityComponent? = null
 
     fun createActivityComponent(): ActivityComponent? {
-        activityComponent = applicationComponent.set(ExecutorModule())
+        activityComponent = applicationComponent.plus(ExecutorModule())
         return activityComponent
     }
 
@@ -289,8 +289,16 @@ class MyApplication : Application() {
 
 ### Binding the subcomponent to the component
 
-- Note that there's a `createActivityComponent()` which actually calls the `set()` method in the 
-  `ApplicationComponent` object. 
+Notice the changes in the `MyApplication` class.
+
+- There's a `createActivityComponent()` which actually calls the `plus()` method in the 
+  `ApplicationComponent` object. Isn't it strange that it's called `plus()` and that it takes a 
+  module but returns a subcomponent? This can be called anything, but `plus()` makes sense 
+  because we are signalling that a subcomponent might have many modules. So we might be "adding"
+  many different objects to this subcomponent, and each will return an instance of the same 
+  subcomponent. The example here only has 1 module, but if there's more than one, then `plus()`
+  would have to be defined for each one of these modules and they might be created by different
+  classes.
 - This acts as the declarative glue telling Dagger 2 how the `@Subcomponent` and `@Component` are 
   related, since this isn't really defined anywhere else.
 - This is actually what tells Dagger 2 to use this  newly created `ExecutorModule` object as a 
@@ -358,7 +366,7 @@ Here are the class definitions for the component and subcomponent.
 @Singleton
 @Component(modules = [ApplicationModule::class, GMSClientsModule::class])
 interface ApplicationComponent {
-    fun set(executorModule: ExecutorModule): ActivityComponent
+    fun plus(executorModule: ExecutorModule): ActivityComponent
 }
 
 @Module
