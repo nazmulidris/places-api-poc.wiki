@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [API keys](#api-keys)
+  - [1. Get API key from Google API console](#1-get-api-key-from-google-api-console)
+  - [2. Save your app's SHA-1 fingerprint and package name to Google API console](#2-save-your-apps-sha-1-fingerprint-and-package-name-to-google-api-console)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # API keys
 
 ## 1. Get API key from Google API console

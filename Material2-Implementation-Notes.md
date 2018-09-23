@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [Mysterious case of Snackbar animations not working on some devices](#mysterious-case-of-snackbar-animations-not-working-on-some-devices)
+- [Snackbar theming](#snackbar-theming)
+  - [1. In XML](#1-in-xml)
+  - [2. In code](#2-in-code)
+- [BottomSheetDialogFragment theming](#bottomsheetdialogfragment-theming)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Mysterious case of Snackbar animations not working on some devices
 While using the design support library, I ran into the issue of Snackbar animations
 not occurring on certain devices I tested this app on (I tested it on Pixel XL, Pixel 2, and 

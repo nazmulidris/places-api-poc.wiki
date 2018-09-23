@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+- [References](#references)
+  - [Places API Documentation links](#places-api-documentation-links)
+  - [GMS API links](#gms-api-links)
+  - [Android API Documentation links](#android-api-documentation-links)
+  - [Android UI layouts](#android-ui-layouts)
+  - [Android Architecture Components](#android-architecture-components)
+  - [LiveData, ViewModel and Fragment](#livedata-viewmodel-and-fragment)
+  - [Android runtime permissions](#android-runtime-permissions)
+  - [Android custom themes](#android-custom-themes)
+  - [Android UI](#android-ui)
+  - [Material Design Android Theme colors](#material-design-android-theme-colors)
+  - [Kotlin and higher order functions](#kotlin-and-higher-order-functions)
+  - [AndroidX](#androidx)
+  - [GSON](#gson)
+  - [Modal Bottom Sheets (BottomSheetDialogFragment)](#modal-bottom-sheets-bottomsheetdialogfragment)
+  - [LatLngBounds](#latlngbounds)
+  - [ImageViews](#imageviews)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # References
 
 ## Places API Documentation links
