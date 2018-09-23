@@ -26,7 +26,7 @@ dependencies {
     kapt "com.google.dagger:dagger-android-processor:$dagger2_version"
 
     // Support library support (optional)
-    kapt "com.google.dagger:dagger-android-support:$dagger2_version" // support libraries
+    kapt "com.google.dagger:dagger-android-support:$dagger2_version"
 }
 ```
 
