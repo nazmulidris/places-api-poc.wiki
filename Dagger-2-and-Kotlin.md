@@ -12,11 +12,8 @@ So, in `build.gradle`:
 ```
 apply plugin: 'kotlin-kapt'
 
-ext {
-    dagger2_version = '2.17'
-}
-
 dependencies {
+    ext.dagger2_version = '2.17'
     // Basic Dagger 2 (required)
     implementation "com.google.dagger:dagger:$dagger2_version"
     kapt "com.google.dagger:dagger-compiler:$dagger2_version"
