@@ -33,6 +33,7 @@ dependencies {
 # Custom scopes
 
 http://lundgren.io/blog/closer-look-at-scopes-in-dagger-2/
-This tutorial does a great job going over how to use scopes and makes it clear by showing how simple the mechanism really is. A component that's marked w/ a scope can have it's module's providers marked w/ the same scope. There's nothing special about @Singleton, except that when you mark a Component w/ this, you have to mark the Provider(s) as well in the Module(s). 
+
+This tutorial does a great job going over how to use scopes and makes it clear by showing how simple the mechanism really is. A component that's marked w/ a scope can have it's module's providers marked w/ the same scope. There's nothing special about `@Singleton`, except that when you mark a component w/ this, you have to mark the provider(s) as well in the module(s). The complexity is on the component side. The simplicity is on the injection side, where you simply mark the fields you need injected using @Inject and it just works! 
 
 https://www.techyourchance.com/dagger-2-scopes-demystified/
