@@ -1,3 +1,5 @@
+# build.gradle changes
+
 In order to use Dagger 2 w/ Kotlin it's necessary to use 'kapt` instead of `annotationProcessor` (which is what works in Java. 
 
 1. [Kotlin website directions for Android and Dagger 2](https://kotlinlang.org/docs/tutorials/android-frameworks.html). 
@@ -27,3 +29,8 @@ dependencies {
     kapt "com.google.dagger:dagger-android-support:$dagger2_version" // support libraries
 }
 ```
+
+# Custom scopes
+
+http://lundgren.io/blog/closer-look-at-scopes-in-dagger-2/
+https://www.techyourchance.com/dagger-2-scopes-demystified/
