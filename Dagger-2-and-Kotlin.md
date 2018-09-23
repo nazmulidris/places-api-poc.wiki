@@ -73,7 +73,8 @@ Here's the top level `ApplicationComponent` which has `@Singleton` scope and is 
 @Singleton
 @Component(modules = [ApplicationModule::class, GMSClientsModule::class])
 interface ApplicationComponent {
-    // Expose objects created by modules to any other components dependent on this component.
+    // Expose objects created by modules to any other components
+    // dependent on this component.
     fun placeDetectionClient(): PlaceDetectionClient
     fun geoDataClient(): GeoDataClient
     fun fusedLocationProviderClient(): FusedLocationProviderClient
