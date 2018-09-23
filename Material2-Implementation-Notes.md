@@ -1,5 +1,3 @@
-# Implementation notes
-
 ## Mysterious case of Snackbar animations not working on some devices
 While using the design support library, I ran into the issue of Snackbar animations
 not occurring on certain devices I tested this app on (I tested it on Pixel XL, Pixel 2, and 
