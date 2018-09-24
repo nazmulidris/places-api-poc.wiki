@@ -292,13 +292,10 @@ class MyApplication : Application() {
 Notice the changes in the `MyApplication` class.
 
 - There's a `createActivityComponent()` which actually calls the `plus()` method in the 
-  `ApplicationComponent` object. Isn't it strange that it's called `plus()` and that it takes a 
-  module but returns a subcomponent? This can be called anything, but `plus()` makes sense 
-  because we are signalling that a subcomponent might have many modules. So we might be "adding"
-  many different objects to this subcomponent, and each will return an instance of the same 
-  subcomponent. The example here only has 1 module, but if there's more than one, then `plus()`
-  would have to be defined for each one of these modules and they might be created by different
-  classes.
+  `ApplicationComponent` object. This method can be called anything, but we are adding the 
+  module(s) that this component will be comprised of. If there are mutiple modules that need to 
+  be passed, then they can be passed as arguments to the same method call. [This stackoverflow
+  discussion](https://stackoverflow.com/a/41194165/2085356) sheds light on this w/ great detail.
 - This acts as the declarative glue telling Dagger 2 how the `@Subcomponent` and `@Component` are 
   related, since this isn't really defined anywhere else.
 - This is actually what tells Dagger 2 to use this  newly created `ExecutorModule` object as a 
