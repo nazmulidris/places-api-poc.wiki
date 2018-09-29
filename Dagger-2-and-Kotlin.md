@@ -64,7 +64,7 @@ dependencies {
     scope are available everywhere. It's just convention.
 
     - The idea behind using custom scopes shifts the complexity on object creation and management,
-    is on the component/module/provider side. And simplicity is provided to the client/consumer
+    to the component/module/provider side. And simplicity is provided to the client/consumer
     side, where you simply mark the fields you need injected using `@Inject` and it "just works"!
 
 - [Tutorial](https://www.techyourchance.com/dagger-2-scopes-demystified/)
