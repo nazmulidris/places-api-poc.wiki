@@ -318,7 +318,7 @@ Notice the changes in the `MyApplication` class.
     - This is actually what tells Dagger 2 to use this  newly created `ExecutorModule` object as a
     scoped object. Note that an `ExecutorModule` object had to be passed in order to get a reference
     to the `ActivityComponent` which is very different than what we saw in Approach # 1, but the
-    idea is similar (since `PlacesAPI.kt` is what calls this method in Approach 1 and 2).
+    idea is similar (since `PlacesAPI.kt` is what calls this method in both Approach 1 and 2).
 
 - The `MyApplication` object can allow the scoped component to be accessed (regardless of whether it
 has been created or not). This is how classes that need the objects inside of this component can
