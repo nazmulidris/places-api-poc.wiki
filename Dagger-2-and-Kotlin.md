@@ -300,21 +300,24 @@ class MyApplication : Application() {
 
 Notice the changes in the `MyApplication` class.
 
-- There's a `createActivityComponent()` which actually calls the `plus()` method in the 
-  `ApplicationComponent` object. This method can be called anything, but we are adding the 
-  module(s) that this component will be comprised of. If there are mutiple modules that need to 
-  be passed, then they can be passed as arguments to the same method call. [This stackoverflow
-  discussion](https://stackoverflow.com/a/41194165/2085356) sheds light on this w/ great detail.
-- This acts as the declarative glue telling Dagger 2 how the `@Subcomponent` and `@Component` are 
-  related, since this isn't really defined anywhere else.
-- This is actually what tells Dagger 2 to use this  newly created `ExecutorModule` object as a 
-  scoped object. Note that an `ExecutorModule` object had to be passed in order to get a 
-  reference to the `ActivityComponent` which is very different than what we saw in Approach # 1,
-  but the idea is similar (since `PlacesAPI.kt` is what calls this method in Approach 1 and 2). 
-- The `MyApplication` object can allow the scoped component to be accessed (regardless of whether
-  it has been created or not). This is how classes that need the objects inside of this component
-  can inject it into their instances. Also if this `MyApplication.activityComponent` is `null` 
-  this means that this object hasn't been created yet, and is currently out of scope!
+- There's a `createActivityComponent()` method which actually calls the `plus()` method in the
+`ApplicationComponent` object. This method (`plus()`) can be called anything, but we are adding the
+module(s) that this component will be comprised of. If there are multiple modules that need to be
+passed, then they can be passed as arguments to the same method call. [This stackoverflow
+discussion](https://stackoverflow.com/a/41194165/2085356) sheds light on this.
+
+    - This method acts as the declarative glue telling Dagger 2 how the `@Subcomponent` and
+    `@Component` are related, since this isn't really defined anywhere else.
+
+    - This is actually what tells Dagger 2 to use this  newly created `ExecutorModule` object as a
+    scoped object. Note that an `ExecutorModule` object had to be passed in order to get a reference
+    to the `ActivityComponent` which is very different than what we saw in Approach # 1, but the
+    idea is similar (since `PlacesAPI.kt` is what calls this method in Approach 1 and 2).
+
+- The `MyApplication` object can allow the scoped component to be accessed (regardless of whether it
+has been created or not). This is how classes that need the objects inside of this component can
+inject it into their instances. Also if this `MyApplication.activityComponent` is `null` this means
+that this object hasn't been created yet, and is currently out of scope!
 
 ### Creating the (scoped) subcomponent (manually) and destroying it (manually)
 
