@@ -316,6 +316,41 @@ interface ActivityComponent {
 }
 ```
 
+Here's a snippet of a lifecycle aware component (PlacesAPI.kt) using the subcomponent.
+
+```kotlin
+class PlacesAPI(val app: Application) : AndroidViewModel(app), LifecycleObserver {
+
+    @Inject
+    lateinit var currentPlaceClient: PlaceDetectionClient
+    @Inject
+    lateinit var geoDataClient: GeoDataClient
+    @Inject
+    lateinit var fusedLocationProviderClient: FusedLocationProviderClient
+    @Inject
+    lateinit var executorWrapper: ExecutorWrapper
+
+    // Lifecycle hooks.
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    fun connect() {
+        // Dagger 2 component creation.
+        with((app as MyApplication)) {
+            createActivityComponent().inject(this@PlacesAPI)
+        }
+        executorWrapper.create()
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun cleanup() {
+        executorWrapper.destroy()
+        with((app as MyApplication)) {
+            destroyActivityComponent()
+        }
+    }
+}
+
+```
+
 ### Binding the subcomponent to the component
 
 Notice the changes in the `MyApplication` class.
