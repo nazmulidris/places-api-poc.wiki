@@ -322,8 +322,13 @@ Notice the changes in the `MyApplication` class.
 
 - The `MyApplication` class allows the `activityComponent` field to be accessed by other classes.
 This is to allow the Activity (or Activity lifecycle observer, like PlacesAPI.kt) that creates this
-component, to be able to destroy it later. Also if this field `activityComponent` is `null`
-this means that this object hasn't been created yet, and is currently out of scope!
+component, to be able to destroy it later. Also if this field `activityComponent` is `null` this
+means that this object hasn't been created yet, and is currently out of scope, ie, its scope isn't
+currently active. When it's scope becomes active again (ie, an `activityComponent` object is
+created, then any @Inject statements will work, because they will get this instance). This is just a
+fancy way of allowing you to control the lifecycle of a set of objects (provided by the
+subcomponent's module(s)), when they are created and destroyed, and associate a label with it (
+which is your custom `@Scope` annotation).
 
 ### Creating the (scoped) subcomponent (manually) and destroying it (manually)
 
