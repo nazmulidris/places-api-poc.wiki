@@ -322,7 +322,7 @@ Notice the changes in the `MyApplication` class.
 
 - The `MyApplication` class allows the `activityComponent` field to be accessed by other classes.
 This is to allow the Activity (or Activity lifecycle observer, like PlacesAPI.kt) that creates this
-component, to be able to destroy it later. Also if this `MyApplication.activityComponent` is `null`
+component, to be able to destroy it later. Also if this field `activityComponent` is `null`
 this means that this object hasn't been created yet, and is currently out of scope!
 
 ### Creating the (scoped) subcomponent (manually) and destroying it (manually)
