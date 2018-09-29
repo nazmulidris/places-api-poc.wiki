@@ -102,10 +102,10 @@ We use custom scope when we want to reuse dependencies for a custom amount of ti
 the `@ActivityScope` above can be used for dependencies that only should be available for the 
 lifecycle of an Activity. Or `@UserScope` for all dependencies tied to a user session.
 
-It's however important to understand that custom scopes work exactly like `@Singleton`. Any
-dependency annotated with any scope will be reused (and injected into clients) as long as we use 
-the corresponding component. There is no magic involved, we must manually create and throw away 
-component in accordance with our desired lifecycle.
+It's however important to understand that custom scopes work exactly like `@Singleton`, which is
+simply a Dagger 2 defined scope annotation. Any dependency annotated with any scope will be reused
+(and injected into clients) as long as we use the corresponding component. There is no magic
+involved, we must manually create and throw away component in accordance with our desired lifecycle.
 
 We could even use `@Singleton` on all dependencies and still have custom lifecycle. Dagger will 
 however throw helpful build exceptions if we mix different scopes. So, custom scopes will be 
@@ -321,14 +321,14 @@ Notice the changes in the `MyApplication` class.
     idea is similar (since `PlacesAPI.kt` is what calls this method in both Approach 1 and 2).
 
 - The `MyApplication` class allows the `activityComponent` field to be accessed by other classes.
-This is to allow the Activity (or Activity lifecycle observer, like PlacesAPI.kt) that creates this
-component, to be able to destroy it later. Also if this field `activityComponent` is `null` this
-means that this object hasn't been created yet, and is currently out of scope, ie, its scope isn't
-currently active. When it's scope becomes active again (ie, an `activityComponent` object is
-created, then any @Inject statements will work, because they will get this instance). This is just a
-fancy way of allowing you to control the lifecycle of a set of objects (provided by the
-subcomponent's module(s)), when they are created and destroyed, and associate a label with it (
-which is your custom `@Scope` annotation).
+This is to allow the Activity (or Activity lifecycle observer, like `PlacesAPI.kt`) that creates
+this component, to be able to destroy it later. Also if this field `activityComponent` is `null`
+this means that this object hasn't been created yet, and is currently out of scope, ie, its scope
+isn't currently active. When it's scope becomes active again (ie, an `activityComponent` object is
+created, then any `@Inject` statements based on this subcomponent, will work, because they will get
+this instance). This is just a fancy way of allowing you to control the lifecycle of a set of
+objects (provided by the subcomponent's module(s)), when they are created and destroyed, and
+associate a label with it (which is your custom `@Scope` annotation).
 
 ### Creating the (scoped) subcomponent (manually) and destroying it (manually)
 
