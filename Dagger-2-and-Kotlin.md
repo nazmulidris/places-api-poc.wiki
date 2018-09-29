@@ -320,10 +320,10 @@ Notice the changes in the `MyApplication` class.
     to the `ActivityComponent` which is very different than what we saw in Approach # 1, but the
     idea is similar (since `PlacesAPI.kt` is what calls this method in both Approach 1 and 2).
 
-- The `MyApplication` object can allow the scoped component to be accessed (regardless of whether it
-has been created or not). This is how classes that need the objects inside of this component can
-inject it into their instances. Also if this `MyApplication.activityComponent` is `null` this means
-that this object hasn't been created yet, and is currently out of scope!
+- The `MyApplication` class allows the `activityComponent` field to be accessed by other classes.
+This is to allow the Activity (or Activity lifecycle observer, like PlacesAPI.kt) that creates this
+component, to be able to destroy it later. Also if this `MyApplication.activityComponent` is `null`
+this means that this object hasn't been created yet, and is currently out of scope!
 
 ### Creating the (scoped) subcomponent (manually) and destroying it (manually)
 
