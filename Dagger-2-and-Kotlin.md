@@ -55,10 +55,11 @@ dependencies {
       simple the mechanism really is. 
     - A component that's marked w/ `@Scope` annotation can have its module's providers marked w/ 
       the same scope. 
-    - There's nothing special about `@Singleton`. When you mark a component w/ any scope annotation,
-      you also have to have to mark the provider(s) as well in the module(s) w/ the same one. 
-      For `@Singleton` this means creating the component in an Application, so all the objects
-      provided by modules marked w/ this scope are available everywhere. It's just convention.
+    - There's nothing special about `@Singleton`. Just as w/ any other scope, when you mark a 
+      component w/ a scope annotation, you also have to have to mark the provider(s) as well in 
+      the module(s) w/ the same one. For `@Singleton` this means creating the component in an 
+      Application, so all the objects provided by modules marked w/ this scope are available 
+      everywhere. It's just convention.
     - The idea behind using custom scopes shifts the complexity on object creation and management,
       is on the component/module/provider side. And simplicity is provided to the client/consumer 
       side, where you simply mark the fields you need injected using `@Inject` and it "just works"! 
