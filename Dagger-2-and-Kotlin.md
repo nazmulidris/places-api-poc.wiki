@@ -301,13 +301,19 @@ class MyApplication : Application() {
 Notice the changes in the `MyApplication` class.
 
 - There's a `createActivityComponent()` method which actually calls the `plus()` method in the
-`ApplicationComponent` object. This method (`plus()`) can be called anything, but we are adding the
-module(s) that this component will be comprised of. If there are multiple modules that need to be
-passed, then they can be passed as arguments to the same method call. [This stackoverflow
-discussion](https://stackoverflow.com/a/41194165/2085356) sheds light on this.
+`ApplicationComponent` object. 
 
-    - This method acts as the declarative glue telling Dagger 2 how the `@Subcomponent` and
-    `@Component` are related, since this isn't really defined anywhere else.
+- Notes on the `plus()` method.
+
+    - This method (`plus()`) can be called anything, but we are adding the module(s) that this
+    component will be comprised of. If there are multiple modules that need to be passed, then they
+    can be passed as arguments to the same method call. [This stackoverflow
+    discussion](https://stackoverflow.com/a/41194165/2085356) sheds light on this.
+
+    - `plus(ExecutorModule)` acts as the declarative glue telling Dagger 2 how the `@Subcomponent`
+    and `@Component` are related, since this relationships isn't really defined anywhere else. And
+    this happens in the `ApplicationComponent` interface where `plus()` is declared. So the
+    component states its relationship w/ the subcomponent declaratively.
 
     - This is actually what tells Dagger 2 to use this  newly created `ExecutorModule` object as a
     scoped object. Note that an `ExecutorModule` object had to be passed in order to get a reference
