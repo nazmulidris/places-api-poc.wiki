@@ -166,7 +166,7 @@ class GMSClientsModule {
 ```
 
 ### Component with @ActivityScope that depends on the component above
-Here's another component w/ scope of `ActivityScope` that depends on the component above.
+Here's another component w/ scope of `@ActivityScope` that depends on the component above.
 
 ```kotlin
 @Scope
@@ -259,20 +259,20 @@ Here's code for what happens in the lifecycle observer that is bound to Activity
 
 Note that all the objects that are correctly scoped and created by Dagger 2 are neatly injected 
 into the fields where they're required! This is the magic of Dagger 2. By worrying about 
-scopes, modules, and components, we get the `@Inject` for "free".
+scopes, modules, and components, we get `@Inject` for "free".
 
 ## Approach # 2 - Subcomponents
 
 Using subcomponents is very similar to Approach # 1 with the major difference being that it is no
-longer necessary to export all the objects created by the top level component to the components 
-that depend on it. You still have to create the scoped component at the appropriate time and 
+longer necessary to export all the objects created by the top level component to the components that
+depend on it. However, you still have to create the scoped component at the appropriate time and
 handle any cleanup when it's scope terminates.
 
 Here's what the Application class looks like when using subcomponents.
 
 ```kotlin
 class MyApplication : Application() {
-    // ApplicationComponent.
+    // ApplicationComponent (scoped to life of entire app).
     lateinit var applicationComponent: ApplicationComponent
 
     override fun onCreate() {
@@ -282,7 +282,7 @@ class MyApplication : Application() {
                 .build()
     }
 
-    // ActivityComponent.
+    // ActivityComponent (scoped to just the lifetime of an Activity).
     var activityComponent: ActivityComponent? = null
 
     fun createActivityComponent(): ActivityComponent? {
@@ -359,6 +359,9 @@ class PlacesAPI(val app: Application) : AndroidViewModel(app), LifecycleObserver
         "ON_DESTROY ⇢ PlacesAPI cleanup ✅".log()
         executorWrapper.destroy()
         "🚿 cleanup() - complete!".log()
+        with((app as MyApplication)) {
+            destroyActivityComponent()
+        }
     }
 
 }
