@@ -77,8 +77,8 @@ dependencies {
     - This stackoverflow discussion is great about creating more sophisticated subcomponents.
 
 # Creating and using a custom scope
-Here's an example of a custom scope called `@ActivityScope`. You have to define it w/ very 
-different syntax from Java.
+Here's an example of a custom scope called `@ActivityScope`. The syntax for Java is quite different
+than Kotlin.
 
 ```kotlin
 @Scope
@@ -91,8 +91,7 @@ Here's the Java equivalent.
 ```java
 @Scope
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ActivityScope {
-}
+public @interface ActivityScope {}
 ```
 
 We use custom scope when we want to reuse dependencies for a custom amount of time. For example,
