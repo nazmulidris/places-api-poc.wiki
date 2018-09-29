@@ -316,7 +316,7 @@ interface ActivityComponent {
 }
 ```
 
-Here's a snippet of a lifecycle aware component (PlacesAPI.kt) using the subcomponent.
+Here's a snippet of a lifecycle aware component (`PlacesAPI.kt`) using the subcomponent.
 
 ```kotlin
 class PlacesAPI(val app: Application) : AndroidViewModel(app), LifecycleObserver {
@@ -393,9 +393,7 @@ get the objects provided by this subcomponent's modules).
 
 ### Creating the (scoped) subcomponent (manually) and destroying it (manually)
 
-When objects created by this module need to be injected, the instance created here will be used. 
-The following is an example of it being used. 
-
+The following is a complete listing of `PlacesAPI.kt` (only snippets have appeared above).
 ```kotlin
 class PlacesAPI(val app: Application) : AndroidViewModel(app), LifecycleObserver {
 
