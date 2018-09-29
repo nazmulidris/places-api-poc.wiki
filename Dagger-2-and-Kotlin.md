@@ -296,6 +296,16 @@ class MyApplication : Application() {
 }
 ```
 
+Here's a snippet of the component.
+
+```kotlin
+@Singleton
+@Component(modules = [ApplicationModule::class, GMSClientsModule::class])
+interface ApplicationComponent {
+    fun plus(executorModule: ExecutorModule): ActivityComponent
+}
+```
+
 Here's a snippet of the subcomponent.
 
 ```kotlin
@@ -381,6 +391,7 @@ class PlacesAPI(val app: Application) : AndroidViewModel(app), LifecycleObserver
         "💥 connect() - got GetDataClient, PlaceDetectionClient, FusedLocationProviderClient".log()
 
         "ON_CREATE ⇢ Create Executor ✅".log()
+   
         executorWrapper.create()
     }
 
