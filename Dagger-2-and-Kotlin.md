@@ -27,7 +27,7 @@ In order to use Dagger 2 w/ Kotlin it's necessary to use `kapt` instead of `anno
 
 So, in `build.gradle`:
 1. `kapt` has to be added as a plugin
-2. `annotationProcessor` has to be replaced by 'kapt'
+2. `annotationProcessor` has to be replaced by `kapt`
 
 ```groovy
 apply plugin: 'kotlin-kapt'
